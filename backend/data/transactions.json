@@ -1,0 +1,11 @@
+[
+  {
+    "id": "1764115577809",
+    "fromAccountId": null,
+    "toAccountId": "1764115571943",
+    "amount": 50000,
+    "type": "deposit",
+    "createdAt": "2025-11-26T00:06:17.809Z",
+    "status": "completed"
+  }
+]

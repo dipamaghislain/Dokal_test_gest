@@ -1,0 +1,16 @@
+[
+  {
+    "id": "1764115539285",
+    "balance": 0,
+    "clientId": "1764115508725",
+    "accountType": "checking",
+    "createdAt": "2025-11-26T00:05:39.285Z"
+  },
+  {
+    "id": "1764115571943",
+    "balance": 50000,
+    "clientId": "1764115508725",
+    "accountType": "checking",
+    "createdAt": "2025-11-26T00:06:11.943Z"
+  }
+]

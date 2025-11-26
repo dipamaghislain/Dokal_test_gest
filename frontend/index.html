@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banking System - Dokal Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .nav {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .nav-btn {
+            padding: 15px 30px;
+            background: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .view {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        .form-section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .form-section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button[type="submit"] {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .list-section {
+            margin-top: 40px;
+        }
+
+        .client-card, .account-card, .transaction-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .account-card {
+            border-left-color: #48bb78;
+        }
+
+        .transaction-card {
+            border-left-color: #ed8936;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #999;
+            padding: 40px;
+            font-size: 1.1em;
+        }
+
+        .balance {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #48bb78;
+            margin: 10px 0;
+        }
+
+        .amount {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #ed8936;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: translateX(400px);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .notification-success {
+            background: #48bb78;
+        }
+
+        .notification-error {
+            background: #f56565;
+        }
+
+        #from-account-group, #to-account-group {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏦 Gestion Bancaire</h1>
+            <p class="subtitle">Dokal Africa - Test Technique</p>
+        </header>
+
+        <div class="nav">
+            <button id="nav-clients" class="nav-btn active">👥 Clients</button>
+            <button id="nav-accounts" class="nav-btn">💳 Comptes</button>
+            <button id="nav-transactions" class="nav-btn">💸 Transactions</button>
+        </div>
+
+        <!-- CLIENTS VIEW -->
+        <div id="clients-view" class="view active">
+            <div class="form-section">
+                <h2>Nouveau Client</h2>
+                <form id="client-form">
+                    <div class="form-group">
+                        <label for="client-name">Nom complet *</label>
+                        <input type="text" id="client-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="client-email">Email *</label>
+                        <input type="email" id="client-email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="client-phone">Téléphone</label>
+                        <input type="tel" id="client-phone" name="phone">
+                    </div>
+                    <button type="submit">Create Client</button>
+                </form>
+            </div>
+
+            <div class="list-section">
+                <h2>Liste des Clients</h2>
+                <div id="clients-list"></div>
+            </div>
+        </div>
+
+        <!-- ACCOUNTS VIEW -->
+        <div id="accounts-view" class="view">
+            <div class="form-section">
+                <h2>Nouveau Compte</h2>
+                <form id="account-form">
+                    <div class="form-group">
+                        <label for="account-client">Client *</label>
+                        <select id="account-client" name="clientId" required>
+                            <option value="">Sélectionnez un client</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="account-type">Type de compte *</label>
+                        <select id="account-type" name="accountType" required>
+                            <option value="">Sélectionnez un type</option>
+                            <option value="checking">Compte Courant</option>
+                            <option value="savings">Compte Épargne</option>
+                            <option value="business">Compte Entreprise</option>
+                        </select>
+                    </div>
+                    <button type="submit">Create Account</button>
+                </form>
+            </div>
+
+            <div class="list-section">
+                <h2>Liste des Comptes</h2>
+                <div id="accounts-list"></div>
+            </div>
+        </div>
+
+        <!-- TRANSACTIONS VIEW -->
+        <div id="transactions-view" class="view">
+            <div class="form-section">
+                <h2>Nouvelle Transaction</h2>
+                <form id="transaction-form">
+                    <div class="form-group">
+                        <label for="transaction-type">Type de transaction *</label>
+                        <select id="transaction-type" name="type" required>
+                            <option value="">Sélectionnez un type</option>
+                            <option value="deposit">Dépôt</option>
+                            <option value="withdrawal">Retrait</option>
+                            <option value="transfer">Transfert</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="transaction-amount">Montant (XOF) *</label>
+                        <input type="number" id="transaction-amount" name="amount" min="1" required>
+                    </div>
+                    <div class="form-group" id="from-account-group">
+                        <label for="from-account">Compte source *</label>
+                        <select id="from-account" name="fromAccountId">
+                            <option value="">Sélectionnez un compte</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="to-account-group">
+                        <label for="to-account">Compte destination *</label>
+                        <select id="to-account" name="toAccountId">
+                            <option value="">Sélectionnez un compte</option>
+                        </select>
+                    </div>
+                    <button type="submit">Execute Transaction</button>
+                </form>
+            </div>
+
+            <div class="list-section">
+                <h2>Historique des Transactions</h2>
+                <div id="transactions-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="src/app.js"></script>
+</body>
+</html>
